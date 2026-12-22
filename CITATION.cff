@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Proof4Humans: Making AI-Generated Mathematics Easier to Read and Harder to Misread"
+message: "If you use the Proof4Humans skill, pre-check script, or exposition protocol, please cite this work."
+type: software
+authors:
+  - family-names: Fischetti
+    given-names: Matteo
+    affiliation: "Department of Information Engineering, University of Padova, Italy"
+    orcid: "https://orcid.org/0000-0001-6601-0568"
+    email: "matteo.fischetti@unipd.it"
+license: MIT
+date-released: "2026-12-22"
+keywords:
+  - AI-assisted mathematics
+  - proof exposition
+  - cross-family auditing
+  - LLM-as-a-judge
+  - mathematical writing
+repository-code: "https://github.com/mfischetti-arch/Proof4Humans"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25539432"
+    description: "Zenodo preprint Concept DOI (resolves to latest version)"
+  - type: doi
+    value: "10.5281/zenodo.25539433"
+    description: "Zenodo preprint v1 DOI"
