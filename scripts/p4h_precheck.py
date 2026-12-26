@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Proof4Humans deterministic mechanical & typographic pre-check (Step 2.5 / Trap #16-#20).
+"""Proof4Humans deterministic mechanical, typographic, and accessibility pre-check (Step 2.5 / Traps #16-#23).
 
 Zero-dependency Python 3.10+ stdlib utility that checks a LaTeX manuscript or
 16:9 XeLaTeX slide deck before spending paid cross-family audit tokens:
@@ -8,6 +8,8 @@ Zero-dependency Python 3.10+ stdlib utility that checks a LaTeX manuscript or
   3. Label and citation parity against an optional Stage-0 source .tex file (Trap #2).
   4. Stray raw Markdown markup screening outside verbatim/URLs (Trap #9).
   5. Slide legibility guard (--slides): bans \\tiny and aggressive \\resizebox (< 0.75) (Trap #20).
+  6. Accessibility guard (--accessibility): screens AI/pseudo-technical buzzwords (Trap #21)
+     and dense >=4-word technical noun stacks in titles/headings (Trap #22).
 
 MIT License — Copyright (c) 2026 Matteo Fischetti.
 """
@@ -90,6 +92,32 @@ def check_slide_legibility(tex: str, min_resize_scale: float = 0.75) -> list[tup
     return issues
 
 
+_BUZZWORD_RE = re.compile(
+    r"\b(?:literature\s+delta|VIPR\s+bridge|certification\s+layer|headline\s+result|"
+    r"practical\s+takeaway|operator\s+scaling|payloads?)\b",
+    re.I,
+)
+_HEADING_RE = re.compile(
+    r"\\(?:title|(?:sub)*section|paragraph|begin\{(?:theorem|lemma|proposition|corollary)\}\[)([^\]\n{}]+)"
+)
+_STACK_WORD_RE = re.compile(r"\b(?:[A-Z][a-z]+(?:-[A-Za-z0-9]+)+(?:\s+[A-Z][a-z]+(?:-[A-Za-z0-9]+)*){2,})\b")
+
+
+def check_accessibility(tex: str) -> list[tuple[int, str]]:
+    """Traps #21-#22 deterministic screen: pseudo-technical buzzwords and >=4-word compound headings."""
+    issues: list[tuple[int, str]] = []
+    for idx, raw in enumerate(tex.splitlines(), 1):
+        line = re.sub(r"(?<!\\)%.*$", "", raw)
+        for m in _BUZZWORD_RE.finditer(line):
+            issues.append((idx, f"Trap #21 pseudo-technical/AI-speak '{m.group(0)}': {line.strip()[:80]}"))
+        if _HEADING_RE.search(line):
+            for m in _STACK_WORD_RE.finditer(line):
+                parts = re.split(r"[\s-]+", m.group(0).strip())
+                if len(parts) >= 4:
+                    issues.append((idx, f"Trap #22 dense noun stack ({len(parts)} words) '{m.group(0)}': {line.strip()[:80]}"))
+    return issues
+
+
 def run_build(tex_path: Path, engine: str, timeout: int, passes: int) -> dict[str, int | str]:
     cmd = [engine, "--interaction=nonstopmode"]
     if engine in ("pdflatex", "xelatex", "lualatex"):
@@ -149,6 +177,7 @@ def main() -> int:
     ap.add_argument("--tex", required=True, type=Path, help="Target .tex file to inspect")
     ap.add_argument("--stage0", type=Path, help="Optional unmodified Stage-0 .tex file for label/cite parity")
     ap.add_argument("--slides", action="store_true", help="Enable Trap #20 anti-micro-font slide guard")
+    ap.add_argument("--accessibility", action="store_true", help="Enable Traps #21-#22 buzzword & noun-stack screen")
     ap.add_argument("--min-scale", type=float, default=0.75, help="Minimum allowed resize/scale factor on slides")
     ap.add_argument("--build", action="store_true", help="Run timeout-guarded LaTeX build and inspect .log")
     ap.add_argument("--engine", default="pdflatex", choices=["pdflatex", "xelatex", "lualatex"])
@@ -210,6 +239,17 @@ def main() -> int:
                 print(f"  L{ln}: {msg}")
         else:
             print(f"[PASS] Slide legibility (Trap #20): no \\tiny, no scale < {args.min_scale}, no font < 9pt")
+
+    # 3b. Accessibility guard (Traps #21-#22)
+    if args.accessibility:
+        acc_issues = check_accessibility(tex)
+        if acc_issues:
+            failures += 1
+            print(f"[FAIL] Accessibility screen (Traps #21-#22, {len(acc_issues)} issues):")
+            for ln, msg in acc_issues[:15]:
+                print(f"  L{ln}: {msg}")
+        else:
+            print("[PASS] Accessibility screen (Traps #21-#22): 0 buzzwords / dense compound headings")
 
     # 4. Timeout-guarded build + log check (Traps #16, #17)
     if args.build:

@@ -1,21 +1,22 @@
 ---
 name: proof4humans
 description: >-
-  Three-level human-facing mathematical exposition protocol (Proof4Humans / #proof4humans):
+  Three-level human-facing mathematical exposition protocol (Proof4Humans / #proof4humans, v2.3):
   Stage-0 frozen source -> Step 1 blurred blueprint encoding (Light) -> Step 2 fresh-context
-  simple-first decoding (Med, Simplicity-First License + Rules 1-8 + Anti-Appendix-Dump) ->
-  Step 2.5 mandatory mechanical, typographic, and visual pre-check -> Step 3 parallel
-  cross-family read-only audit #1 (High + Max vs. unmodified Stage 0) -> Step 4 clarity-preserving
-  surgical repair -> Step 5 targeted diff-based verification audit #2+ and bloat check until
-  0B/0M, followed optionally by parallel Level-1 Talk Slides (12-16 pp.) and Level-2 Guided
-  Proof Walkthrough (18-22 pp., audited by Max to 0B/0M). Includes 20 phase-specific traps.
+  simple-first decoding (Med, Simplicity-First License + Rules 1-12 + Anti-Appendix-Dump) ->
+  Step 2.5 mandatory mechanical, typographic, visual, and zero-context Cold-Reader pre-check ->
+  Step 3 parallel cross-family read-only audit #1 (High + Max vs. unmodified Stage 0) -> Step 4
+  clarity-preserving surgical repair -> Step 5 targeted diff-based verification audit #2+ and
+  Cold-Reader/bloat check until 0B/0M & BLOAT_CHECK: PASS, followed optionally by parallel
+  Level-1 Talk Slides (12-16 pp.) and Level-2 Guided Proof Walkthrough (18-22 pp., audited by
+  Max to 0B/0M). Includes 23 phase-specific traps.
   Use strictly after proof discovery and primary verification to turn dense informal LaTeX,
   Markdown, or PDF proofs into clearer, more checkable mathematics while screening against fidelity loss.
 ---
 
-# `/proof4humans` — Making AI-Generated Mathematics Easier to Read and Harder to Misread
+# `/proof4humans` (v2.3) — Making AI-Generated Mathematics Easier to Read and Harder to Misread
 
-> **Core mechanism:** Separate *stylistic forgetting* from *logical verification*. A lightweight **Encoder** compresses the frozen input into a structured logical blueprint (`blueprint.md`), discarding tangled syntax while locking theorem statements and invariants; a fresh **Writer** drafts cleanly (`simple.tex`) under eight mathematical writing rules; and two independent read-only **Auditors** compare `simple.tex` directly against the unmodified Stage-0 source until reaching `0B/0M | BLOAT_CHECK: PASS`.
+> **Core mechanism:** Separate *stylistic forgetting* from *logical verification*. A lightweight **Encoder** compresses the frozen input into a structured logical blueprint (`blueprint.md`), discarding tangled syntax while locking theorem statements and invariants; a fresh **Writer** drafts cleanly (`simple.tex`) under twelve mathematical writing rules; a **zero-context Cold Reader** screens pages 1–4 for jargon, compound-noun stacks, and premature implementation clutter without seeing Stage 0 or code; and two independent read-only **Auditors** compare `simple.tex` directly against the unmodified Stage-0 source until reaching `0B/0M | BLOAT_CHECK: PASS`.
 
 ---
 
@@ -58,7 +59,7 @@ Always produce and lock the complete readable manuscript **first** via the six-s
 - Verify Traps `#1–#4` and `#12` before closing Step 1.
 
 ### Step 2 — Fresh-Context Simple-First Decoding (`simple.tex`) — Writer (`Med`)
-Open a **fresh Writer session** seeing only `blueprint.md` plus verbatim Stage-0 tables and bibliography entries. Draft `simple.tex` under a **Simplicity-First License** (linear prose targeting `18–25` words/sentence, zero stacked nested parentheticals, no repetitive *"Section roadmap"* banners or QA hype), an **Anti-Appendix-Dump** policy (structured lookup tables instead of walls of appendix prose), and **Eight Mathematical Writing Rules**:
+Open a **fresh Writer session** seeing only `blueprint.md` plus verbatim Stage-0 tables and bibliography entries. Draft `simple.tex` under a **Simplicity-First License** (linear prose targeting `18–25` words/sentence, zero stacked nested parentheticals, no repetitive *"Section roadmap"* banners or QA hype), an **Anti-Appendix-Dump** policy (structured lookup tables instead of walls of appendix prose), and **Twelve Mathematical Writing Rules**:
 
 1. **Top-down orientation before algebra:** Open every major section and non-trivial proof (`>15` lines) with `2–4` plain sentences stating the goal, why the naive attempt stalls, and what idea resolves it.
 2. **Motivate every auxiliary object before naming it:** State the structural or inductive role of an auxiliary variable set, polynomial, or lifted polyhedron in one sentence before introducing its symbol.
@@ -68,14 +69,19 @@ Open a **fresh Writer session** seeing only `blueprint.md` plus verbatim Stage-0
 6. **Draw a sharp line between paper proofs and machine certificates:** State plainly what is proved on paper versus verified by exact-rational scripts, SAT/RUP certificates, or Lean 4 modules, citing exact filenames and theorem names.
 7. **Keep informal summaries, analogies, and hedges logically faithful (anti-compression):** Never trade a load-bearing hypothesis, quantifier, inequality sense, sufficiency-vs.-necessity distinction, exact denominator, or author caveat for a punchier heading or summary, and always mark analogies explicitly as analogies.
 8. **Write in the reader's mathematical vocabulary (anti-encyclopedic drift):** Calibrate prose to a working mathematician's background; remove unnecessary CS/ML/QA jargon or define any indispensable external term in plain mathematics first.
+9. **Define every local technical term at first use:** Never introduce locally coined terminology or compressed labels (e.g., *"strict fixed-normal dual bounds"*, *"absorbed valid cuts"*) in the Abstract, Introduction, or headings before defining them in plain mathematics. Use transparent plain-English paraphrases in the Abstract and opening overview (*"valid inequalities with slightly perturbed coefficients"*).
+10. **Prefer simple academic English — ban undefined pseudo-technical buzzwords (Trap `#21`):** Eliminate vague phrases that sound technical without carrying an established mathematical definition, as well as AI/consultant clichés (e.g., *"literature delta"*, *"VIPR bridge"*, *"certification layer"*, *"headline result"*, *"practical takeaway"*, *"payload"*, *"contract"*, *"arm"*). Say directly what you mean (*"comparison with prior work"*, *"how to build a VIPR proof from the multipliers"*).
+11. **Avoid dense cumulations of technical terms (`<= 3` modifiers, Trap `#22`):** Ban chains of `>= 4` consecutive technical or hyphenated modifiers before a head noun in titles, theorem names, headings, and prose (e.g., *"Upward-Only Negated-Accumulation Dual Soundness"*). Unpack them naturally with prepositions (*"soundness of dual bounds via upward-rounded sums"*).
+12. **Separate general ideas, implementation details, and numerical results (Trap `#23`):** Keep three layers cleanly decoupled: (a) *Opening / Idea sections* present pure mathematical ideas and at most one tiny worked example — zero `.py`/`.json` filenames, zero code flags, zero benchmark tables; (b) *Implementation section* covers floating-point guards, data structures, and software pointers; (c) *Experiments section* presents benchmark tables and empirical metrics.
 
-### Step 2.5 — Mandatory Mechanical, Typographic, and Visual Pre-Check — Writer (`Med`)
-**Never spend audit tokens until Step 2.5 passes 100%.** Run `scripts/p4h_precheck.py` (or equivalent checks) comparing `simple.tex` against Stage 0:
+### Step 2.5 — Mandatory Mechanical, Typographic, Visual, and Cold-Reader Pre-Check — Writer (`Med`)
+**Never spend audit tokens until Step 2.5 passes 100%.** Run `scripts/p4h_precheck.py --accessibility` comparing `simple.tex` against Stage 0:
 - Timeout-guarded build (`timeout=30s`, `--interaction=nonstopmode --disable-installer`, Trap `#17`).
 - Zero LaTeX errors, zero undefined refs/citations, zero overfull boxes, and zero duplicate `hyperref` destinations (`DUP_DEST == 0`, Trap `#16`).
 - Shim legacy `xtab`/`supertabular` tables cleanly onto `longtable`, placing counter/anchor tweaks strictly *before* `\begin{longtable}` (Traps `#14`, `#17`).
 - Render Page 1, every newly drawn TikZ figure, and the rewrite's appendices to PNG and inspect visually for label/tick collisions (Trap `#13`).
-- Screen self-audit checklist against Traps `#5–#9`, `#15`, and `#19` (plain-English self-contained abstract with zero undefined internal codes).
+- Screen self-audit checklist against Traps `#5–#9`, `#15`, `#19`, and `#21–#23`.
+- **Mandatory Zero-Context Cold-Reader Pass:** Because Auditors 1 & 2 read `simple.tex` alongside Stage 0 and source code, they already know the project's internal vocabulary and become blind to *audit-driven compound-noun creep* (where Step-4 repairs compress referee caveats into dense 4-word labels). Run a fresh Cold-Reader session given **ONLY** Pages 1–4 of `simple.tex` (NO Stage 0, NO code, NO prior audits) to flag: (a) any technical term used before definition, (b) any undefined pseudo-technical phrase or AI-speak (Trap `#21`), (c) any noun stack of `>= 4` technical modifiers (Trap `#22`), and (d) any code/benchmark intrusion into conceptual idea sections (Trap `#23`). Any unresolved hit forces `BLOAT_CHECK: FAIL` even at `0B/0M`.
 
 ### Step 3 — Parallel Cross-Family Audit #1 (Read-Only vs. Stage 0) — Auditors 1 & 2 (`High` + `Max`)
 Run Auditor 1 and Auditor 2 in parallel, read-only, comparing `simple.tex` directly against unmodified Stage 0 on the **six-point rubric**:
@@ -95,8 +101,8 @@ Fix **100% of `B` and `M`** findings (plus clean `m` items) under a strict non-b
 - Route secondary edge checks or provenance details to compact structured Appendix rows.
 - Re-check edited lines for fresh overclaims or bloat regressions (Trap `#10`) and re-run Step 2.5 build checks.
 
-### Step 5 — Targeted Verification Audit #2+ and Bloat Check — Auditors 1 & 2 (`High` + `Max`)
-Scope Verification Audit `#2+` to the previous round's reports, the unified diff (`v_{k-1} -> v_k`), and the full `simple.tex` (consulting Stage 0 on touched or disputed blocks), plus a regression and bloat check. Repeat Steps 4–5 until **both auditors certify `0B/0M | BLOAT_CHECK: PASS`**.
+### Step 5 — Targeted Verification Audit #2+ and Cold-Reader / Bloat Check — Auditors 1 & 2 (`High` + `Max`)
+Scope Verification Audit `#2+` to the previous round's reports, the unified diff (`v_{k-1} -> v_k`), and the full `simple.tex` (consulting Stage 0 on touched or disputed blocks), plus a regression, Cold-Reader (Rules 9–12 / Traps `#19`, `#21–#23`), and bloat check confirming zero Step-4 compound-noun creep. Repeat Steps 4–5 until **both auditors certify `0B/0M | BLOAT_CHECK: PASS`** and the zero-context Cold-Reader pass is clean.
 
 ---
 
@@ -110,7 +116,7 @@ Once `simple.pdf` is double-locked at `0B/0M`, optionally generate two 16:9 XeLa
 
 ---
 
-## 3. Catalog of 20 Phase-Specific Traps
+## 3. Catalog of 23 Phase-Specific Traps
 
 | # | Phase | Observed Failure Mode | Preventive Control |
 |---|---|---|---|
@@ -123,7 +129,7 @@ Once `simple.pdf` is double-locked at `0B/0M`, optionally generate two 16:9 XeLa
 | 7 | Step 2/2.5 | Symbol reuse and nested `(i)–(iii)` label clashes | Maintain disjoint notation; never reuse an index or item label in one proof. |
 | 8 | Step 2/2.5 | Unqualified thresholds or empty index ranges | Restrict summation/index ranges and positivity thresholds explicitly. |
 | 9 | Step 2/2.5 | Hand-waving filler or raw Markdown (`*...*`) leaks | Ban filler transitions; regex-screen LaTeX for stray Markdown markup. |
-| 10 | Step 4 | Repair overclaim or inline bloat regression | Keep inline fixes to `3–10` plain words; re-audit edited lines + `BLOAT_CHECK`. |
+| 10 | Step 4 | Repair overclaim or inline bloat / noun-stack creep | Keep inline fixes to `3–10` plain words; re-audit edited lines + Cold-Reader check. |
 | 11 | L1/L2 Slides | Dropped slide hypotheses, clipping, or embargo leaks | Full PNG visual check; explicit `"see Thm. X"` pointers; zero private names. |
 | 12 | Step 1/2 | Silently patching upstream source typos | Preserve source faithfully; log upstream issues separately in `tab:errata`. |
 | 13 | Step 2.5 | TikZ axis-tick, arrow, or label overlap | Render every TikZ figure to PNG and visually inspect before auditing. |
@@ -132,8 +138,11 @@ Once `simple.pdf` is double-locked at `0B/0M`, optionally generate two 16:9 XeLa
 | 16 | Step 2.5 | Duplicate `hyperref` PDF destinations | Grep `.log` for `destination with the same identifier` (`DUP_DEST == 0`). |
 | 17 | Step 2.5/4 | `\Misplaced \omit` `pdflatex` hang | Wrap builds in `timeout=30s`; place counter tweaks *before* `\begin{longtable}`. |
 | 18 | L2 Slides | 1-PNG/turn prompt-cache cost blowup | Batch `4–5` slide PNGs per turn after a 1-minute automated pre-check. |
-| 19 | Step 2/2.5 | Undefined abstract codes or tier jargon | Keep abstract and overview self-contained in plain English; define codes in body. |
+| 19 | Step 2/2.5 | Undefined abstract codes or locally coined terms | Define every local technical term at first use; Abstract uses plain math only. |
 | 20 | L1/L2 Slides | Micro-font overpacking (`\tiny`, `\resizebox < 0.75`) | Ban `\tiny` and aggressive scaling via pre-compile check; labels `>= 9pt`; split dense slides. |
+| 21 | Step 2/2.5/5 | Undefined pseudo-technical buzzwords & AI-speak | Ban *"literature delta"*, *"VIPR bridge"*, *"certification layer"*, *"payload"*, *"arm"*, *"contract"*; use simple English. |
+| 22 | Step 2/4/5 | Dense technical noun stacks (`>= 4` modifiers) | Cap noun stacks at `<= 3` modifiers; unpack titles/headings with prepositions (`--accessibility` + Cold Reader). |
+| 23 | Step 2/2.5/5 | Interleaving general ideas, code details & numbers | Separate cleanly: Ideas (zero filenames/flags/tables) -> Implementation -> Numerical Experiments. |
 
 ---
 

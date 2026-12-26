@@ -12,10 +12,10 @@ It runs strictly **after** proof discovery and primary verification (Stage 0) an
 
 ## Repository Contents
 
-- [`skills/proof4humans/SKILL.md`](skills/proof4humans/SKILL.md): Complete vendor-neutral executable agent skill (six-step loop, `structure-preserving` vs. `restructuring` modes, 8 mathematical writing rules, Third-Party Paper Mode, and 20 preventive traps).
-- [`scripts/p4h_precheck.py`](scripts/p4h_precheck.py): Zero-dependency Python 3.10+ deterministic pre-check script enforcing timeout-guarded LaTeX builds, zero build errors/undefined refs/overfull boxes, `DUP_DEST == 0`, `\label`/`\cite`/table parity vs. Stage 0, raw Markdown leak screening, and the Trap `#20` slide source-pattern guard (screening `\tiny`, `\fontsize` `< 9pt`, and single `\resizebox`/`\scalebox` `< 0.75`, complemented by PNG inspection).
+- [`skills/proof4humans/SKILL.md`](skills/proof4humans/SKILL.md): Complete vendor-neutral executable agent skill (**v2.3**: six-step loop, `structure-preserving` vs. `restructuring` modes, 12 mathematical writing rules including strict idea/implementation/experiment separation and anti-noun-stacking, Zero-Context Cold-Reader pass, Third-Party Paper Mode, and 23 preventive traps).
+- [`scripts/p4h_precheck.py`](scripts/p4h_precheck.py): Zero-dependency Python 3.10+ deterministic pre-check script enforcing timeout-guarded LaTeX builds, zero build errors/undefined refs/overfull boxes, `DUP_DEST == 0`, `\label`/`\cite`/table parity vs. Stage 0, raw Markdown leak screening, Trap `#20` slide source-pattern guard, and `--accessibility` screening for pseudo-technical buzzwords and dense compound headings (Traps `#21–#22`).
 - [`LICENSE`](LICENSE) (MIT) and [`CITATION.cff`](CITATION.cff).
-- Preprint PDF & reproducible LaTeX source: [Zenodo v1 (`10.5281/zenodo.25539433`)](https://doi.org/10.5281/zenodo.25539433) · Concept DOI [`10.5281/zenodo.25539432`](https://doi.org/10.5281/zenodo.25539432).
+- Preprint PDF & reproducible LaTeX source: [Zenodo v2 (`10.5281/zenodo.25540007`)](https://doi.org/10.5281/zenodo.25540007) · Concept DOI [`10.5281/zenodo.25539432`](https://doi.org/10.5281/zenodo.25539432).
 
 ## Installing the Agent Skill
 
@@ -30,8 +30,8 @@ Then invoke `/proof4humans` on any frozen Stage-0 `.tex`, `.md`, or `.pdf` manus
 ## Running the Deterministic Pre-Check Script
 
 ```bash
-# Check a Level-3 manuscript against Stage-0 source (with timeout-guarded pdflatex build)
-python scripts/p4h_precheck.py --tex simple.tex --stage0 orig/main.tex --build --engine pdflatex
+# Check a Level-3 manuscript against Stage-0 source (with accessibility screen & timeout-guarded pdflatex build)
+python scripts/p4h_precheck.py --tex simple.tex --stage0 orig/main.tex --accessibility --build --engine pdflatex
 
 # Check a 16:9 XeLaTeX slide deck (enforcing Trap #20 anti-micro-font guard)
 python scripts/p4h_precheck.py --tex deck.tex --slides --build --engine xelatex
